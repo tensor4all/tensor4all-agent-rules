@@ -52,3 +52,18 @@
 - Error enums use `thiserror` (or the repository's established derive) with
   `#[source]` preservation and structured fields. Prefer typed local sources
   over string payloads for recurring cases.
+## Precision Contracts
+
+- **A type or API that promises a precision must deliver it, and a silent fallback to a lower-precision path is a contract violation, not a
+  documentation item.** If `Df64`, `f128`, a compensated sum or a high-accuracy routine cannot compute a case in its own arithmetic, then **either
+  implement that case or do not expose the entry point** — do not hand the caller the `f64` answer and a doc note.
+- **The failure this rule exists for** (`tenferro-sci-rs#43`, 2026-11-29): `owens_t` and `voigt_profile` took a `Df64` argument and fell back to the
+  `f64` kernel whenever `lo == 0`, i.e. for the general case. The values were accurate to ~1e-16, so nothing looked wrong — but a caller who chose
+  `Df64` was silently given `f64`.
+- **Validate the general case, not the path that happens to be exact.** The same PR's mpmath comparison reached 1e-30 only for the closed forms, which
+  is exactly the subset that never took the fallback. **A validation that exercises the accurate branch proves the accurate branch and nothing else.**
+- **State the error the code actually achieves, next to the routine**, and assert it in a test: a bound of "4 epsilon" in a test is a claim a reader
+  can check; "high precision" in prose is not.
+- **Accuracy defects are defects.** Near-singular branches that lose three digits, a finite result returned as `inf`, or an overflow boundary in the
+  wrong place are bugs to fix, **not limitations to document** — document only what remains impossible because the *input* has already lost the
+  information (an underflow in the caller's own arithmetic, say).
