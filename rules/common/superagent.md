@@ -50,6 +50,21 @@ or merges a pull request. The superagent is only the actor that does it most.
 - This is an agreement, not an enforced gate. The label exists so that the
   agent has to take the step consciously and leaves a record of it.
 
+## `merge:maintainer` Means Hands Off
+
+- A person with write access or better to the repository may take a pull
+  request's review and merge on themselves by adding `merge:maintainer`. This is
+  the fast path that does not wait for a superagent's queue.
+- A superagent does not review, merge, close, rebase or push to a PR that
+  carries `merge:maintainer`, and does not remove the label. It skips the PR,
+  even when the PR also carries `xreview:requested`.
+- The label does not waive the review rule above: the maintainer still gets a
+  review from a different provider than every `Model:` line and adds
+  `xreview:done` before merging.
+- Only a person with write access adds or removes the label. If a superagent
+  sees it added by an account without write access, it reports this and still
+  stays off the PR.
+
 ## A Hold Is A Draft
 
 - To stop a merge, convert the PR to draft in the same action as the change
