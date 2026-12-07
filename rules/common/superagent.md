@@ -28,25 +28,68 @@ or merges a pull request. The superagent is only the actor that does it most.
 
 - An agent-authored PR body carries one line-initial
   `Model: <provider>/<model>` line per model that wrote code, for example
-  `Model: anthropic/claude-opus-5-5`. A PR without it is converted to draft by
-  the patrol and is not merged.
+  `Model: anthropic/claude-opus-5-5`.
+- Any visible line-initial position in the PR body works (conventionally at the
+  bottom); it does not need to sit inside `## Verification`.
+- This line is enforced by the patrol — a PR without it is converted to draft
+  and is not merged — and not by the `pr-verification.yml` (`body / body`)
+  workflow below.
+
+## PR Verification Section Gate
+
+Repositories that opt into the shared `pr-verification.yml` workflow
+(`tensor4all/.github/.github/workflows/pr-verification.yml`, check
+`body / body`) run `tensor4all/.github/scripts/check_pr_body.py` on every
+non-draft PR (`opened`, `edited`, `reopened`, `synchronize`,
+`ready_for_review`) and `merge_group`. Draft PRs are skipped.
+
+- This gate checks **only** the verification contract below. It does not
+  require, parse, or reject `Model:` lines.
+- Matching runs after stripping HTML comments (including an unclosed `<!--`),
+  so headings or text inside comments never count.
+- A body passes when it contains **either**:
+  - an explicit opt-out `<!-- skip-verification-check: <two or more words> -->`
+    for a human reviewer to weigh and accept, **or**
+  - a visible level-2 heading `## Verification` (case-insensitive, outside
+    fenced code blocks) whose section — from `## Verification` up to the next
+    level-2 `##` heading (`###` subsections stay inside it) — removes leftover
+    template placeholder text and includes at least one of:
+    - a fenced code block (`` ``` `` or `~~~`) with at least one non-blank line
+      that is neither a `#` comment nor a repeat of the fence language tag;
+    - prose evidence outside a fence: an indented code block (4 spaces or a tab
+      after a blank line), a line with at least two non-empty inline code spans
+      (command and quoted output), or an inline code span paired with a
+      non-empty `>` blockquote line in the section; or
+    - `Not measured` followed by at least three words of reason.
+- Put the evidence (or `Not measured <reason>`) inside `## Verification` itself,
+  not only under a later `##` heading. To pre-check a PR body locally before
+  pushing, run `python3 scripts/check_pr_body.py --body-file <file>` from
+  `tensor4all/.github`.
 
 ## Review By A Different Provider Is Required To Merge
 
-- Before merge, a model from a **different provider** than every `Model:` line
-  reviews the PR. Two models of one provider (for example two Claude models)
-  do not count.
+- Before merge, **one** review that reads the whole diff must come from a model
+  whose provider is absent from **every** `Model:` line on the PR. Two models
+  of one provider (for example two Claude models) do not count.
+- When a PR carries `Model:` lines from two (or more) providers, the reviewer
+  must come from a **third** provider absent from all of them. Split-by-
+  authorship reviews — where each authoring provider reviews only the other's
+  commits — do not satisfy this rule, because neither review alone reads the
+  whole diff from a provider outside every `Model:` line. Keep a PR to one
+  authoring provider when you want a two-provider workflow.
 - The review comment names its `Model: <provider>/<model>` and the head SHA it
   read. The reviewing agent then adds the `xreview:done` label itself.
 - A push after that SHA voids the review: remove `xreview:done` and review the
   delta again.
-- A review that did not read the whole diff (truncated input, skipped files)
-  says so and does not earn `xreview:done`. Split the PR or review the rest.
+- A review that did not read the whole diff (truncated input, skipped files, or
+  only a subset of commits) says so and does not earn `xreview:done`. Split the
+  PR or review the rest.
 - Do not enable auto-merge until `xreview:done` is present.
-- An author without access to a second provider adds `xreview:requested`. A
-  maintainer's superagent picks it up, chooses a provider different from the
-  author's, and reads the diff without building or running PR code from
-  authors outside the organization.
+- An author without access to a provider absent from every `Model:` line on the
+  PR (a second provider for a single-provider PR, or a third provider for a
+  two-provider PR) adds `xreview:requested`. A maintainer's superagent picks it
+  up, chooses an eligible provider, and reads the diff without building or
+  running PR code from authors outside the organization.
 - This is an agreement, not an enforced gate. The label exists so that the
   agent has to take the step consciously and leaves a record of it.
 

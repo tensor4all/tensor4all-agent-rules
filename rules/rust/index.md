@@ -47,14 +47,17 @@ algorithmic layers. Reviewers judge *where* it lives, not the raw count.
 
 ## Unit Test Organization
 
-- Production source files hold production code. No inline `#[cfg(test)]`
-  blocks in normal modules unless the file is a genuinely tiny leaf module and
-  the test is trivially small.
+- Production source files hold production code. No inline `#[cfg(test)]` or
+  `pub(crate) mod tests { ... }` blocks in normal modules unless the file is a
+  genuinely tiny leaf module and the test is trivially small.
 - Prefer `src/<module>/tests/*.rs` with only `#[cfg(test)] mod tests;` in the
   source file. Crate-root `tests/` is for integration tests. Do not `include!`
   test files into modules.
 - Split larger extracted test suites by concern rather than one monolithic
   module, so `src/**` readers never scroll through large test blocks.
+- When moving existing inline test modules out of `src/`, keep test names,
+  assertions, and tolerances unchanged, and confirm the `cargo nextest list`
+  count matches before and after.
 - Tests follow implementation ownership: public facade crates prefer
   integration tests for user-visible behavior; private details are tested in
   the owning crate. If a crate sets `[lib] test = false`, do not add
@@ -64,6 +67,9 @@ algorithmic layers. Reviewers judge *where* it lives, not the raw count.
   from upstream, inline test modules included. Only files the fork adds follow
   this rule; moving upstream tests widens the diff against upstream and makes
   every rebase harder.
+- Project `AGENTS.md`, `REPOSITORY_RULES.md`, and repository templates point to
+  this section rather than copying it or directing unit tests inline into
+  source files.
 
 ## Debug And Enum Hygiene
 
