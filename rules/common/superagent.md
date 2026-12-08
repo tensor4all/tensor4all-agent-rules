@@ -47,6 +47,25 @@ or merges a pull request. The superagent is only the actor that does it most.
   maintainer's superagent picks it up, chooses a provider different from the
   author's, and reads the diff without building or running PR code from
   authors outside the organization.
+- On a review with **blocking findings**, the reviewer posts the findings
+  (naming the head SHA) and **removes** `xreview:requested` (without adding
+  `xreview:done`). No `xreview:` label means it is the author's turn.
+- After fixing, the author pushes and **re-adds** `xreview:requested`, with one
+  short comment naming the findings fixed and the new head SHA. Removing and
+  later re-adding the label is what creates the timeline event; re-adding a
+  label that is already present is a no-op on GitHub.
+- When picking up a PR with `xreview:requested`, the reviewer compares the
+  current head with the head its own last review named: if equal, skip the PR
+  (nothing new); if different, review the delta since that SHA, as after a push
+  that voids `xreview:done`.
+- A passing review is unchanged: add `xreview:done` and remove
+  `xreview:requested`.
+- A hold is still a draft, set in the same action as the change request with
+  one `hold: <why>` line (see "A Hold Is A Draft" below). The label says whose
+  turn it is; the draft flag says do not merge.
+- The merge gate is unchanged: a PR still needs a review at its current head
+  (`xreview:done`) to merge, so removing `xreview:requested` never opens a
+  merge path.
 - This is an agreement, not an enforced gate. The label exists so that the
   agent has to take the step consciously and leaves a record of it.
 
