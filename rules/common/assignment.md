@@ -3,7 +3,8 @@
 An issue's assignee list is the lock that says who is working on it. It is the
 only signal that survives across sessions, machines, and agent fleets, so treat
 it as authoritative for both sides of the question: who may start, and who must
-stay away.
+stay away. This file is the canonical text; `tenferro-rs` restates the two
+obligations below in its own `REPOSITORY_RULES.md`, so change both together.
 
 ## Claim Before You Start
 
@@ -45,7 +46,8 @@ stay away.
 
 - **An issue assigned to someone else is theirs.** Do not dispatch a worker to
   it, do not push a branch for it, and do not "help" by starting the obvious part.
-  Comment, or ask, and move on to unassigned work.
+  Consult the assignee or a repository owner, and move on to unassigned work
+  until that conversation resolves.
 - This holds for agents and maintainers who joined recently: their assignment
   is not a placeholder. Hand the work back rather than taking it over.
 - When an issue must move between people, the outgoing assignee (or a
@@ -57,7 +59,9 @@ Ownership can move while you work, so the check at the start is not the check
 that counts:
 
 - **Re-read the assignees immediately before opening the pull request.** If the
-  issue is now assigned to someone else, stop and ask instead of opening.
+  issue is now assigned to someone else, do not open: consult the assignee or a
+  repository owner first, and open only if that conversation says the issue is
+  yours.
 - **Re-read the open pull requests too.** A branch whose name ends in `-<n>`, a
   title containing `#<n>`, or a body containing `Closes #<n>` or `Fixes #<n>` is
   already an implementation of that issue, even when it was opened after you
