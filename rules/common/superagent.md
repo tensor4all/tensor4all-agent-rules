@@ -24,6 +24,18 @@ or merges a pull request. The superagent is only the actor that does it most.
 - An issue opened minutes ago by someone else is often backed by their local
   fix. Leave it alone unless it is `ai-ready` and unassigned.
 
+## Open Every PR Ready For Review
+
+- Open every PR ready for review. Work in progress stays on the branch; run
+  the local gate before opening the PR. The swarm and human members follow the
+  same rule.
+- A draft PR is only for waiting on something external (a GPU/benchmark
+  measurement, an upstream release, a person; merge holds use draft conversion
+  under "A Hold Is A Draft" below). The thing waited on is the first line of
+  the body; mark the PR ready as soon as the wait ends.
+- A draft with no activity for 24 h, green CI, and an approved verdict is
+  readied and merged by the maintainer.
+
 ## Every PR Names Its Model
 
 - An agent-authored PR body carries one line-initial
