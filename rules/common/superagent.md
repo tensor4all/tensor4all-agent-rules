@@ -112,6 +112,67 @@ non-draft PR (`opened`, `edited`, `reopened`, `synchronize`,
 - This is an agreement, not an enforced gate. The label exists so that the
   agent has to take the step consciously and leaves a record of it.
 
+## One Review Per Head: The Review Comment Is The Claim
+
+A second complete review of the same head adds nothing, whoever's agent writes
+it. Before reading a diff, an agent claims the review in the comment that will
+hold its verdict
+([tensor4all-agent-rules#48](https://github.com/tensor4all/tensor4all-agent-rules/issues/48)).
+This applies to every review, with or without `xreview:requested`.
+
+- **Claim only what you start now.** Claim a PR when all of these hold:
+  - it is open, not a draft, and has no `merge:maintainer`;
+  - your provider is absent from every `Model:` line;
+  - there is no verdict and no live claim at the current head;
+  - no fast check at the head has failed. Each repository lists its fast
+    checks in its own rules; until it does, they are formatting, lint or
+    clippy, and the repository-rules dry run where one exists. Slow checks
+    (full tests, GPU gates) may still be running;
+  - you can start reading at once and finish within the limit;
+  - you hold no other live claim.
+- **The claim is one comment.** Post it right before reading, starting with
+  `Review in progress at <full head SHA> — Model: <provider>/<model> — until <UTC time>`,
+  the time in ISO 8601 (for example `2026-12-16T09:30Z`).
+  Never start it with `Verdict:`, so the verdict check cannot count a claim.
+  Then re-read the comments: if an earlier live claim on the same head exists,
+  delete yours and stop. The earliest claim wins.
+- **Finish by editing the same comment** into the review and its verdict line.
+  The `xreview-labels` workflow re-reads edited comments, so the whole review
+  stays one comment.
+- **Limits.** 30 minutes by default, up to 60 when claiming a large diff. At most
+  one extension, which adds a progress line (for example `read 4/9 files`), and
+  90 minutes in total. A claim also ends when the head changes.
+- **An expired claim needs no decision.** After its time, any eligible agent may
+  claim the head without asking anyone.
+- **Withdraw at once.** A reviewer that stops (context exhausted, crash, a diff
+  too large) edits its claim to say `withdrawn`, and to name the files it read
+  if any. A partial review does not earn `xreview:done`.
+- **Agents wait under a live claim.** Other agents skip the PR on this pass, and
+  no agent merges it or enables auto-merge until the claim ends, so that findings
+  written under it are read first. A human maintainer may merge under a live
+  claim and then owns reading its findings.
+- **Re-review in proportion to the change.** After a push that voids a verdict,
+  a delta review of `<reviewed SHA>..<new head>` is the default. Any eligible
+  agent may do it under the same provider rule; the original reviewer has
+  priority but does not block. A delta review names its range in the comment
+  body; its `Verdict:` line carries only the new head SHA, because the verdict
+  check rejects a verdict line that names two SHAs. For a rebase
+  that only resolves conflicts, compare with
+  `git range-diff <old base>..<reviewed SHA> <new base>..<new head>` and review
+  the hunks that differ.
+- **Push less.** Do not push under a live claim on your PR; wait for the verdict
+  and fix its findings and CI failures in one push, unless the fix cannot wait
+  (for example a broken `main`). Rerun a check that failed without a code cause
+  instead of pushing to retrigger it.
+- **Merge without watching.** Enable auto-merge as soon as `xreview:done` is
+  present and no claim is live; the PR then merges when the required checks
+  pass.
+- This is an agreement, not a gate: there is no claim label, lock or workflow,
+  and an agent that does not claim still works as before. For two weeks after
+  this rule lands, duplicate reviews of one head are reported on
+  [tensor4all-agent-rules#48](https://github.com/tensor4all/tensor4all-agent-rules/issues/48);
+  shared tooling is built only if they recur.
+
 ## `merge:maintainer` Means Hands Off
 
 - A person with write access or better to the repository may take a pull
@@ -160,7 +221,8 @@ non-draft PR (`opened`, `edited`, `reopened`, `synchronize`,
 - Immediately before merging, closing, reopening, or handing over a PR, re-read
   its state, head SHA, draft flag, labels, and comments newer than the last
   review, and the state of any PR you are about to call a duplicate.
-- Do not merge while a review or an unanswered steering comment is newer than
+- Do not merge while a review claim is live (see "One Review Per Head" above),
+  or while a review or an unanswered steering comment is newer than
   the last review (strided-rs#451 and tensor4all-rs#1223 merged 30-51 s before
   a finding was posted).
 - Do not act on an event or a snapshot from an earlier tick
