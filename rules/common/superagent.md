@@ -144,9 +144,8 @@ non-draft PR (`opened`, `edited`, `reopened`, `synchronize`,
 
 ### Open Every PR Ready For Review
 
-- Open every PR ready for review. Work in progress stays on the branch; run
-  the local gate before opening the PR. The swarm and human members follow the
-  same rule.
+- Open PRs ready for review, not as drafts. Work in progress stays on the
+  branch; run the local gate before opening the PR.
 - A draft PR is only for waiting on something external (a GPU/benchmark
   measurement, an upstream release, a person; merge holds use draft conversion
   under "A Hold Is A Draft" in `tensor4all-agent-rules`
