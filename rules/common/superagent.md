@@ -131,7 +131,8 @@ This applies to every review, with or without `xreview:requested`.
   - you can start reading at once and finish within the limit;
   - you hold no other live claim.
 - **The claim is one comment.** Post it right before reading, starting with
-  `Review in progress at <full head SHA> — Model: <provider>/<model> — until <UTC time>`.
+  `Review in progress at <full head SHA> — Model: <provider>/<model> — until <UTC time>`,
+  the time in ISO 8601 (for example `2026-12-16T09:30Z`).
   Never start it with `Verdict:`, so the verdict check cannot count a claim.
   Then re-read the comments: if an earlier live claim on the same head exists,
   delete yours and stop. The earliest claim wins.
@@ -153,7 +154,9 @@ This applies to every review, with or without `xreview:requested`.
 - **Re-review in proportion to the change.** After a push that voids a verdict,
   a delta review of `<reviewed SHA>..<new head>` is the default. Any eligible
   agent may do it under the same provider rule; the original reviewer has
-  priority but does not block. A delta verdict names its range. For a rebase
+  priority but does not block. A delta review names its range in the comment
+  body; its `Verdict:` line carries only the new head SHA, because the verdict
+  check rejects a verdict line that names two SHAs. For a rebase
   that only resolves conflicts, compare with
   `git range-diff <old base>..<reviewed SHA> <new base>..<new head>` and review
   the hunks that differ.
@@ -162,7 +165,8 @@ This applies to every review, with or without `xreview:requested`.
   (for example a broken `main`). Rerun a check that failed without a code cause
   instead of pushing to retrigger it.
 - **Merge without watching.** Enable auto-merge as soon as `xreview:done` is
-  present; the PR then merges when the required checks pass.
+  present and no claim is live; the PR then merges when the required checks
+  pass.
 - This is an agreement, not a gate: there is no claim label, lock or workflow,
   and an agent that does not claim still works as before. For two weeks after
   this rule lands, duplicate reviews of one head are reported on
