@@ -146,11 +146,11 @@ non-draft PR (`opened`, `edited`, `reopened`, `synchronize`,
 
 - Open PRs ready for review, not as drafts. Work in progress stays on the
   branch; run the local gate before opening the PR.
-- A draft PR is only for waiting on something external (a GPU/benchmark
-  measurement, an upstream release, a person; merge holds use draft conversion
-  under "A Hold Is A Draft" in `tensor4all-agent-rules`
-  (`rules/common/superagent.md`)). The thing waited on is the first line of
-  the body; mark the PR ready as soon as the wait ends.
+- Open a draft only while waiting on something outside the repository (an
+  upstream release, another repository's PR, or a measurement on a host we do
+  not control). Put `Waiting on: <what, with the issue/PR number>` on the first
+  line of the body. When the wait ends, mark the same PR ready; do not open a
+  second PR. For merge holds, see "A Hold Is A Draft" above.
 - A draft with no activity for 24 h, green CI, and an approved verdict is
   readied and merged by the maintainer.
 
