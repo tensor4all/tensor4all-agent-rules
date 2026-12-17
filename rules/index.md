@@ -18,8 +18,9 @@ applicable workflow and language rules.
 ## Common
 
 - [`common/repository.md`](common/repository.md): source of truth, API surface,
-  layering, dependency boundaries, publication/release safety, invariant
-  markers, API evolution, output-update naming, file organization, work logs,
+  layering, dependency boundaries, publication/release safety, non-goals
+  (`NON-GOALS.md`), invariant markers, API evolution, output-update naming,
+  file organization, work logs,
   final integration review, repository-local overrides.
 - [`common/assignment.md`](common/assignment.md): who may work on an issue —
   claiming by assignment, never taking another person's issue, re-checking the
