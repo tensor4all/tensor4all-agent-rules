@@ -120,6 +120,26 @@ Registry publication is irreversible. For every publishing repository:
 - No hidden device, backend, or dense-layout conversions across API boundaries.
   Make conversion boundaries explicit in names, docs, or code.
 
+## Non-Goals
+
+- Each repository records what it deliberately does not do in `NON-GOALS.md`
+  at its root: scope it leaves to another crate or repository, designs it chose
+  against, and features it declines. Link the file from `AGENTS.md`.
+- One entry per decision: the non-goal in one sentence, the reason, where the
+  work belongs instead (if anywhere), and the issue, PR, or maintainer
+  statement that decided it. Keep entries short; longer rationale lives in
+  `docs/design/` and is linked.
+- Read the file before proposing a feature, a refactor, or a review finding.
+  A proposal or finding that contradicts an entry is not implemented and not
+  filed as a defect: cite the entry and drop it.
+- Adding, narrowing, or reversing an entry is a maintainer decision. Agents may
+  propose a change with new evidence in an issue or PR comment, but never edit
+  the file or implement a reversed item without explicit maintainer approval.
+- When a maintainer approves closing an issue as won't-fix or out of scope,
+  add the entry in the same step so the decision is not reopened later.
+- If the code already does something an entry rules out, report the conflict
+  to the maintainer; do not delete the code or the entry on your own.
+
 ## Invariant Markers
 
 - One canonical marker, `// INVARIANT: <why this is valid, bounded, or
