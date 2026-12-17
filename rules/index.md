@@ -30,8 +30,9 @@ applicable workflow and language rules.
   line in every PR, `## Verification` PR body gate (`pr-verification.yml`),
   whole-diff review by a provider absent from every `Model:` line
   (`xreview:done`) before merge, `merge:maintainer` = hands off, hold = draft,
-  PRs opened ready (drafts only for external waits), re-read state before
-  consequential actions.
+  PRs opened ready (drafts only for external waits), GPU gate status publisher
+  and its job-id/host evidence predicate, re-read state before consequential
+  actions.
 - [`common/performance.md`](common/performance.md): performance checklist,
   performance-gated experiment protocol, cache ownership, complexity budget.
 - [`common/docs-and-tests.md`](common/docs-and-tests.md): documentation audits,

@@ -66,6 +66,19 @@ non-draft PR (`opened`, `edited`, `reopened`, `synchronize`,
   pushing, run `python3 scripts/check_pr_body.py --body-file <file>` from
   `tensor4all/.github`.
 
+## GPU Gate Status Names Its Job And Host
+
+- `agent-swarm-shinaoka[bot]` is the authorized GPU-gate publisher for
+  `tensor4all/tenferro-rs` and `tensor4all/tenferro-sci-rs`: it posts the GPU gate
+  commit status at the PR head. It is not the reviewer that posts
+  `verdict at head`; the status and the review verdict are separate.
+- Shared predicate, written here once and referenced by both repositories: a GPU
+  gate commit status counts only when its `description` or a PR comment shows
+  that the job actually ran on that host. A status without that evidence is not
+  valid, regardless of its state.
+- Required: every GPU-gate status names the Slurm job id and the host name (for
+  example `primerose A100`) in its `description` or in the matching PR comment.
+
 ## Review By A Different Provider Is Required To Merge
 
 - Before merge, **one** review that reads the whole diff must come from a model
