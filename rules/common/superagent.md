@@ -70,14 +70,22 @@ non-draft PR (`opened`, `edited`, `reopened`, `synchronize`,
 
 - `agent-swarm-shinaoka[bot]` is the authorized GPU-gate publisher for
   `tensor4all/tenferro-rs` and `tensor4all/tenferro-sci-rs`: it posts the GPU gate
-  commit status at the PR head. It is not the reviewer that posts
-  `verdict at head`; the status and the review verdict are separate.
-- Shared predicate, written here once and referenced by both repositories: a GPU
-  gate commit status counts only when its `description` or a PR comment shows
-  that the job actually ran on that host. A status without that evidence is not
-  valid, regardless of its state.
-- Required: every GPU-gate status names the Slurm job id and the host name (for
-  example `primerose A100`) in its `description` or in the matching PR comment.
+  commit status (`gpu-validated-locally`, the local A100-gate marker) at the PR
+  head. It is not the reviewer that posts `verdict at head`; the status and the
+  review verdict are separate.
+- Repo-side authorization. The grant covers exactly those two repositories. Any
+  other repository needs its own authorization line naming it here or in its
+  `REPOSITORY_RULES.md` before the bot posts a GPU-gate status there.
+- Publisher predicate, written here once so both repositories use the same one: a
+  GPU-gate commit status may be published only by `agent-swarm-shinaoka[bot]`
+  acting for a lead whose step carries the owner's authorization, by the owner, or
+  by an organization member.
+- Evidence predicate, also written here once: the status `description` must carry
+  the Slurm job id and the host name, for example `job 13719 primerose`. A status
+  without them is not evidence, whatever its state, and must not be used to
+  merge.
+- Head: the status is published at the exact head SHA that was validated. A status
+  at an older head does not cover a new head.
 
 ## Review By A Different Provider Is Required To Merge
 
