@@ -32,8 +32,7 @@ applicable workflow and language rules.
   whole-diff review by a provider absent from every `Model:` line
   (`xreview:done`) before merge, `merge:maintainer` = hands off, hold = draft,
   PRs opened ready (drafts only for external waits), GPU gate status publisher
-  with its per-repository authorization, publisher predicate, job-id/host
-  evidence at the validated head SHA, re-read state before consequential
+  and its job-id/host evidence predicate, re-read state before consequential
   actions.
 - [`common/performance.md`](common/performance.md): performance checklist,
   performance-gated experiment protocol, cache ownership, complexity budget.
