@@ -94,6 +94,47 @@ about memory traffic. Judge by mechanism: fix a split whose cost grows with
 - When leaving a known tradeoff in place, document why the input size is
   bounded or the cost acceptable.
 
+## Hardware Facts And Measured Coefficients
+
+This section applies to CPU cost-model and dispatch parameters added or changed
+by a patch. Existing repository-local overrides, numerical contracts, runtime
+ISA checks, complexity limits, and measurement protocols remain unchanged.
+
+- **Detectable fact** (e.g. per-core L2 bytes):
+  - Prefer an existing runtime query with the right cache or topology scope,
+    called outside the hot loop.
+  - Document missing-data behavior and why the fallback value is safe.
+  - Keep detected hardware capacity separate from a chosen working-set
+    threshold or utilization fraction; a fixed policy cutoff is a chosen
+    constant, not a runtime-detected hardware fact.
+- **Measured coefficient** (e.g. ns/run, ns/element, dispatch cost):
+  - Name the coefficient and state its units, applicability, and what cost it
+    covers.
+  - Link the definition to one durable evidence record so measurement details
+    live in one place.
+  - The linked record identifies the measured CPU, frequency and boost
+    conditions, threads or cores and placement, workload, dtype, and layout,
+    source and harness revisions, and the derivation.
+  - Mark unknown fields explicitly in legacy records rather than inventing them
+    or requiring retroactive re-measurement; stricter requirements for new
+    measurements stay in force (see
+    [Performance-Gated Experiment Protocol](#performance-gated-experiment-protocol)
+    and [`../benchmark/index.md`](../benchmark/index.md)).
+- **Derived value or heuristic** (e.g. payback factor, threshold multiplier):
+  - State its formula or rationale, inputs, and applicability.
+  - Distinguish a borrowed, provisional, or fallback value from a measurement
+    on that host or host class.
+- **Tables, accessors, and change scope:**
+  - Reuse an existing provider-local table, accessor, or named constant that
+    can later select per host rather than adding a new one when it is enough;
+    leave a simple scalar alone when sufficient.
+  - Add host-specific rows only for demonstrated decision improvements.
+  - A behavior-preserving refactor keeps existing defaults and dispatch
+    decisions and may document or link evidence for an existing value without
+    introducing a new type, table, or experiment; an actual tuning change
+    follows the
+    [Performance-Gated Experiment Protocol](#performance-gated-experiment-protocol).
+
 ## Optimising Against Proprietary Software
 
 A vendor library (MKL, cuBLAS, cuTENSOR, a closed BLAS) is a yardstick, not a
