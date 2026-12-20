@@ -105,7 +105,8 @@ ISA checks, complexity limits, and measurement protocols remain unchanged.
     called outside the hot loop.
   - Document missing-data behavior and why the fallback value is safe.
   - Keep detected hardware capacity separate from a chosen working-set
-    threshold or utilization fraction.
+    threshold or utilization fraction; a fixed policy cutoff is a chosen
+    constant, not a runtime-detected hardware fact.
 - **Measured coefficient** (e.g. ns/run, ns/element, dispatch cost):
   - Name the coefficient and state its units, applicability, and what cost it
     covers.
