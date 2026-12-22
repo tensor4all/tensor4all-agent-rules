@@ -76,16 +76,10 @@ non-draft PR (`opened`, `edited`, `reopened`, `synchronize`,
 - Repo-side authorization. The grant covers exactly those two repositories. Any
   other repository needs its own authorization line naming it here or in its
   `REPOSITORY_RULES.md` before the bot posts a GPU-gate status there.
-- Publisher predicate, written here once so both repositories use the same one: a
-  GPU-gate commit status may be published only by `agent-swarm-shinaoka[bot]`
-  acting for a lead whose step carries the owner's authorization, by the owner, or
-  by an organization member.
-- Evidence predicate, also written here once: the status `description` must carry
-  the Slurm job id and the host name, for example `job 13719 primerose`. A status
-  without them is not evidence, whatever its state, and must not be used to
-  merge.
-- Head: the status is published at the exact head SHA that was validated. A status
-  at an older head does not cover a new head.
+- Pass predicate (test set, runner class, head, publisher, status description):
+  [`gates/gpu-pass.md`](../../gates/gpu-pass.md), written once for both
+  repositories. Only `agent-swarm-shinaoka[bot]` publishes a pass, and a status
+  without the Slurm job id and host name must not be used to merge.
 
 ## Review By A Different Provider Is Required To Merge
 
