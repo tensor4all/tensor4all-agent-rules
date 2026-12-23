@@ -17,29 +17,40 @@ applicable workflow and language rules.
 
 ## Common
 
-- [`common/repository.md`](common/repository.md): source of truth, API surface,
-  layering, dependency boundaries, publication/release safety, non-goals
-  (`NON-GOALS.md`), invariant markers, API evolution, output-update naming,
-  file organization, work logs,
-  final integration review, repository-local overrides.
+- [`common/repository.md`](common/repository.md): source of truth,
+  repository-local overrides, build profiles, non-goals (`NON-GOALS.md`),
+  invariant markers.
+- [`common/design.md`](common/design.md): API surface, layering, dependency
+  boundaries, API evolution, output-update naming, file organization.
+- [`common/workflow.md`](common/workflow.md): proportionate workflow, the
+  `ai-ready` label and issue burn, work logs, final integration review.
+- [`common/release.md`](common/release.md): publication and release safety.
 - [`common/assignment.md`](common/assignment.md): who may work on an issue —
   claiming by assignment, never taking another person's issue, re-checking the
   assignees and the open pull requests before opening a PR, and making the check
   mechanical.
 - [`common/superagent.md`](common/superagent.md): patrolling and merging
-  agents — dispatch only `ai-ready` (never `human-approve-required`), `Model:`
-  line in every PR, `## Verification` PR body gate (`pr-verification.yml`),
-  whole-diff review by a provider absent from every `Model:` line
-  (`xreview:done`) before merge, `merge:maintainer` = hands off, hold = draft,
-  PRs opened ready (drafts only for external waits), GPU gate status publisher
+  agents — dispatch only `ai-ready` (never `human-approve-required`),
+  `merge:maintainer` = hands off, GPU gate status publisher
   with its per-repository authorization, publisher predicate, job-id/host
   evidence at the validated head SHA, re-read state before consequential
   actions.
+- [`common/pull-requests.md`](common/pull-requests.md): `Model:` line in every
+  PR, `## Verification` PR body gate (`pr-verification.yml`), hold = draft, PRs
+  opened ready (drafts only for external waits).
+- [`common/review.md`](common/review.md): whole-diff review by a provider absent
+  from every `Model:` line (`xreview:done`) before merge, `xreview:` labels, one
+  review per head: post the claim `Review in progress at <full head SHA>` before
+  reading the diff, then edit it into the review and its verdict line.
 - [`common/performance.md`](common/performance.md): performance checklist,
-  performance-gated experiment protocol, cache ownership, complexity budget.
+  parallel scaling, cache ownership, complexity budget.
+- [`common/performance-evidence.md`](common/performance-evidence.md): hardware
+  facts and measured coefficients, comparing with proprietary software,
+  performance-gated experiment protocol.
 - [`common/docs-and-tests.md`](common/docs-and-tests.md): documentation audits,
-  doc-example policy (no `ignore`/`no_run`), public `Result` error-doc gate,
-  tests, benchmarks and their charts, local vs hosted validation.
+  doc-example policy (no `ignore`/`no_run`), public `Result` error-doc gate.
+- [`common/tests-and-ci.md`](common/tests-and-ci.md): tests, benchmarks and their
+  charts, local vs hosted validation, CI time budget.
 - [`common/provenance.md`](common/provenance.md): recording third-party
   references in source, copyright for ports and translations, scientific
   credit and citation policy, permission-gated upstream bug feedback, mandatory
@@ -65,9 +76,10 @@ applicable workflow and language rules.
 
 - [`rust/index.md`](rust/index.md): entry point; MSRV policy, unsafe boundary,
   unit-test organization, debug/enum hygiene.
-- [`rust/performance.md`](rust/performance.md): allocation, slicing, linalg,
-  run-time SIMD dispatch, GPU kernels, uninitialized/scratch acquisition, build profiles, CPU
-  parallelism (audited against the tensor4all-meta placement rules).
+- [`rust/performance.md`](rust/performance.md): allocation, slicing,
+  uninitialized/scratch acquisition, compiler and cache work, build profiles.
+- [`rust/kernels.md`](rust/kernels.md): linalg, run-time SIMD dispatch, GPU
+  kernels, CPU parallelism (audited against the tensor4all-meta placement rules).
 - [`rust/numerical.md`](rust/numerical.md): numerical correctness, AD
   validation, typed-error classification.
 - [`rust/build-artifacts.md`](rust/build-artifacts.md): where Cargo and compiler
@@ -86,7 +98,10 @@ applicable workflow and language rules.
   `common/provenance.md` and include its required authorship disclosure.
 
 - Before opening, reviewing, holding, or merging a pull request, load
-  `common/superagent.md`.
+  `common/superagent.md`, `common/pull-requests.md`, and `common/review.md`.
+
+- If the output of a rule file was cut, read the rest of the file before going
+  on.
 
 - Do not bulk-load the repository by default.
 - Load common rules for any cross-repository implementation work.
