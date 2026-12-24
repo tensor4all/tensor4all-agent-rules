@@ -45,7 +45,7 @@ which crate is in the way: read it, then re-release that crate first.
 An agent may publish once the maintainer approves **this release**, in the conversation.
 A package that is not already on the registry needs its own approval naming it, asked for
 each such package. Publication is irreversible, and the rest of the release safety rules
-in `rules/common/repository.md` apply unchanged.
+in `rules/common/release.md` apply unchanged.
 
 ## 5. Move the consumer's pins, and nothing else
 

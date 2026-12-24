@@ -35,3 +35,19 @@ jobs:
               sys.exit(1)
           print(f"rules/index.md OK: {len(links)} relative links resolve")
           PY
+      - name: Check rule file sizes
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+
+          # Agent tools cut long output, so an agent can miss rules (#61).
+          LIMIT = 8000
+          sizes = {p: p.stat().st_size for p in sorted(pathlib.Path("rules").rglob("*.md"))}
+          too_long = {p: n for p, n in sizes.items() if n > LIMIT}
+          if too_long:
+              print(f"Rule files above {LIMIT} bytes; split them by topic:", file=sys.stderr)
+              for p, n in too_long.items():
+                  print(f"  - {p}: {n}", file=sys.stderr)
+              sys.exit(1)
+          print(f"{len(sizes)} rule files, largest {max(sizes.values())} of {LIMIT} bytes")
+          PY

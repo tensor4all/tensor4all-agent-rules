@@ -74,5 +74,5 @@ the first run, and report the values you got rather than a rounded factor.
 
 A diagnostic never adopts a change. Re-confirm it with a paired campaign run
 (`record_run.py ... --no-publish` plus `candidate_compare.py`); the predeclared experiment protocol
-in [`../../rules/common/performance.md`](../../rules/common/performance.md) is what the pair has to
+in [`../../rules/common/performance-evidence.md`](../../rules/common/performance-evidence.md) is what the pair has to
 satisfy.

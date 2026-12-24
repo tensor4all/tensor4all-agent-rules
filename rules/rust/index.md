@@ -1,8 +1,12 @@
 # Rust Rules Index
 
 For Rust work, read [`../common/repository.md`](../common/repository.md),
-[`../common/performance.md`](../common/performance.md), and
-[`performance.md`](performance.md). Also read [`numerical.md`](numerical.md)
+[`../common/design.md`](../common/design.md),
+[`../common/workflow.md`](../common/workflow.md),
+[`../common/release.md`](../common/release.md),
+[`../common/performance.md`](../common/performance.md),
+[`../common/performance-evidence.md`](../common/performance-evidence.md),
+[`performance.md`](performance.md), and [`kernels.md`](kernels.md). Also read [`numerical.md`](numerical.md)
 when touching numerical algorithms, linear algebra, AD rules, oracle replay,
 C API behavior, or language bindings. Read [`build-artifacts.md`](build-artifacts.md)
 when cleaning `target/` trees, diagnosing disk usage from build outputs, setting
