@@ -75,9 +75,13 @@ This applies to every review, with or without `xreview:requested`.
   Never start it with `Verdict:`, so the verdict check cannot count a claim.
   Then re-read the comments: if an earlier live claim on the same head exists,
   delete yours and stop. The earliest claim wins.
-- **Finish by editing the same comment** into the review and its verdict line.
-  The `xreview-labels` workflow re-reads edited comments, so the whole review
-  stays one comment.
+- **Finish by editing the same comment** into the review and its verdict line,
+  on a line of its own outside code blocks and quotes, in exactly this form:
+  `Verdict: APPROVE at <full head SHA>` or
+  `Verdict: CHANGES_REQUESTED at <full head SHA>`.
+  The `xreview-labels` workflow reads this line, also in edited comments, so the
+  whole review stays one comment. After posting, check that the `verdict at head`
+  status, where the repository has it, shows your verdict.
 - **Limits.** 30 minutes by default, up to 60 when claiming a large diff. At most
   one extension, which adds a progress line (for example `read 4/9 files`), and
   90 minutes in total. A claim also ends when the head changes.
