@@ -10,10 +10,15 @@ skill body so they can be updated and loaded progressively.
 
 ## Load Rules
 
-1. Prefer the latest online `tensor4all-agent-rules` repository; without
-   internet access, use a sibling checkout at `../tensor4all-agent-rules`.
-2. Read `rules/index.md` first, then load only the rule files the task needs.
-   The Rust rules apply to any Rust crate, not only to Tensor4all repositories.
+1. Read `rules/index.md` first with exactly this command:
+   `gh api repos/tensor4all/tensor4all-agent-rules/contents/rules/index.md -H 'Accept: application/vnd.github.raw'`
+   Then load only the rule files the task needs. The Rust rules apply to any
+   Rust crate, not only to Tensor4all repositories.
+2. Without network access, read the same file from a local clone of
+   `tensor4all-agent-rules` next to the work
+   (`../tensor4all-agent-rules/rules/index.md`).
+3. If the command fails, stop and say so; do not silently fall back to another
+   source.
 
 ## Apply Rules
 
