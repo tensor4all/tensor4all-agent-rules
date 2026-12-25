@@ -5,8 +5,12 @@
 - Source code, public docs, generated API references, and repository-local
   `REPOSITORY_RULES.md` have different roles. Do not duplicate detailed
   implementation facts across them.
-- Keep project `AGENTS.md` short: orient the agent, point to shared rules, list
-  repository-specific overrides.
+- Keep project `AGENTS.md` short: orient the agent, tell it to read the shared
+  rules with exactly this command, list repository-specific overrides:
+  `gh api repos/tensor4all/tensor4all-agent-rules/contents/rules/index.md -H 'Accept: application/vnd.github.raw'`.
+  Name a local clone of `tensor4all-agent-rules` next to the work only for work
+  without network access, and state that if the command fails the agent stops
+  and says so, with no silent fallback to another source.
 - Repository-local rules override shared rules when more specific. Shared rules
   capture durable cross-project policy.
 
