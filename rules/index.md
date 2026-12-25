@@ -41,7 +41,8 @@ applicable workflow and language rules.
 - [`common/review.md`](common/review.md): whole-diff review by a provider absent
   from every `Model:` line (`xreview:done`) before merge, `xreview:` labels, one
   review per head: post the claim `Review in progress at <full head SHA>` before
-  reading the diff, then edit it into the review and its verdict line.
+  reading the diff, then edit it into the review and its verdict line, ending
+  with the `Reviewed by:` producer line.
 - [`common/performance.md`](common/performance.md): performance checklist,
   parallel scaling, cache ownership, complexity budget.
 - [`common/performance-evidence.md`](common/performance-evidence.md): hardware
