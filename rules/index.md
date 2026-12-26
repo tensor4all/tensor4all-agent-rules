@@ -42,7 +42,7 @@ applicable workflow and language rules.
   from every `Model:` line (`xreview:done`) before merge, `xreview:` labels, one
   review per head: post the claim `Review in progress at <full head SHA>` before
   reading the diff, then edit it into the review and its verdict line, ending
-  with the `Reviewed by:` producer line.
+  with the `Rules:` line (swarm verdicts also carry `Reviewed by:`).
 - [`common/performance.md`](common/performance.md): performance checklist,
   parallel scaling, cache ownership, complexity budget.
 - [`common/performance-evidence.md`](common/performance-evidence.md): hardware

@@ -82,13 +82,13 @@ This applies to every review, with or without `xreview:requested`.
   The `xreview-labels` workflow reads this line, also in edited comments, so the
   whole review stays one comment. After posting, check that the `verdict at head`
   status, where the repository has it, shows your verdict.
-- **Name the verdict's producer.** Every review verdict comment ends with one
-  line `Reviewed by: <worker> (<kind>): <cli>/<provider>/<model>`, on a line of
-  its own outside code blocks and quotes. A verdict without that line does not
-  count: the merge gate reads the recorded producer, and a model name in the
-  prose of the body means nothing to it. The line is the only durable record of
-  who produced the verdict, and the gate refuses a verdict whose producer is the
-  author's provider.
+- **Name the verdict's producer (this swarm only).** A verdict from this swarm
+  carries `Reviewed by: <worker> (<kind>): <cli>/<provider>/<model>` on a line
+  of its own outside code blocks and quotes.
+- **Name the rules revision.** Every review verdict carries
+  `Rules: tensor4all-agent-rules@<full 40-hex sha>` on its own line outside
+  code blocks and quotes: the shared rules revision it was written against.
+  `xreview-labels` reports a verdict without this line; the verdict still counts.
 - **Limits.** 30 minutes by default, up to 60 when claiming a large diff. At most
   one extension, which adds a progress line (for example `read 4/9 files`), and
   90 minutes in total. A claim also ends when the head changes.
