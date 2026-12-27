@@ -5,9 +5,22 @@ description: Raise a tensor4all repository's pins to the latest published versio
 
 # Dependency release chain
 
-The stack pins exact versions (`=X.Y.Z`) on purpose: one registry source per crate, so
-the shared `StridedView` and the executor handle types meet at a crate boundary. That
-policy is what turns an upstream patch into a *chain* rather than an edit.
+Many manifests in the stack pin exact versions (`=X.Y.Z`) on purpose: one registry
+source per crate, so the shared `StridedView` and the executor handle types meet at a
+crate boundary. That policy is what turns an upstream patch into a *chain* rather than
+an edit. Compatible ranges (`^X.Y.Z` / `X.Y`) can also be intentional and are not by
+themselves a defect.
+
+The identity rule is separate: every managed package name reachable through active
+normal edges in a workspace configuration must resolve to one Cargo package ID,
+including source identity — two versions, or the same version from two sources
+(registry, git, path), are a split. Registry freshness (whether a pin lags crates.io)
+is independent of identity. A clean upstream graph does not guarantee a clean final
+consumer graph: check the consumer's resolved graph too. The shared check lives in
+`tensor4all/tensor4all-meta` (`.github/workflows/single-version-check.yml`,
+`scripts/run-single-version-check.py`, `stack/owned.json`, pinned together by one full
+40-character commit SHA; see `tensor4all-meta/docs/design/single-version-rollout.md`
+and `rules/rust/index.md`).
 
 ## 0. Decide the scope first, in words
 
@@ -17,9 +30,11 @@ dependency move does **not** bump the consumer's own version and does not publis
 
 ## 1. Audit before editing
 
-For every pin, compare it with the registry's latest stable
-(`crates.io/api/v1/crates/<name>` → `max_stable_version`). Report the ones that lag and
-leave the ones that do not — often the answer is "one crate", not "the stack".
+For every managed dependency, compare its pinned or resolved version with the
+registry's latest stable (`crates.io/api/v1/crates/<name>` → `max_stable_version`).
+Report the ones that lag and leave the ones that do not — often the answer is "one
+crate", not "the stack". A lagging version is a freshness finding, not an identity
+split; keep the two questions separate.
 
 ## 2. When the consumer cannot take the new version, read the resolution error
 
@@ -49,8 +64,10 @@ in `rules/common/release.md` apply unchanged.
 
 ## 5. Move the consumer's pins, and nothing else
 
-- `cargo metadata` must resolve and `cargo tree` must show one crate of each; state the
-  resolved chain in one line (`A → B → C`).
+- `cargo metadata` must resolve and the consumer's resolved graph must show one Cargo
+  package ID per managed name, including source identity; state the resolved chain in
+  one line (`A → B → C`). A clean upstream graph does not guarantee a clean final
+  consumer graph, so run the shared single-version check on the consumer as well.
 - Its contract tests may encode assumptions about the pins — for example that a family
   carries one identical version string. Fix the test's *intent*, not its teeth: a family
   that publishes independent patches needs "one release line", not "one string".

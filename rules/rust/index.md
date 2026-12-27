@@ -34,6 +34,37 @@ promise to downstream users, not a record of the toolchain its authors use.
   stack is never forced past tenferro's own MSRV. A dependency that must go
   higher is raised with the user before it lands.
 
+## Dependency Identity And Single-Version Check
+
+Every managed Cargo package name reachable through active normal dependency edges in a
+supported workspace configuration must resolve to one Cargo package ID, including
+source identity: two versions, or the same version from two sources (crates.io
+registry, git, path), are a split. Compatible SemVer ranges (`^X.Y.Z` / `X.Y`) can be
+intentional and are not by themselves a defect; do not impose blanket exact pins
+(`=X.Y.Z`). Keep registry freshness (whether a pin lags crates.io) separate from
+identity (whether more than one package ID resolves).
+
+The shared check lives in `tensor4all/tensor4all-meta`: reusable workflow
+`.github/workflows/single-version-check.yml`, local/in-job runner
+`scripts/run-single-version-check.py`, and reviewed managed-crate inventory
+`stack/owned.json`, pinned together by one full 40-character commit SHA (never a
+branch or tag) with the matching inventory. See
+`tensor4all-meta/docs/design/single-version-rollout.md` for invocation, waiver policy,
+pin-upgrade and rollback. Consumers run it on dependency-affecting PRs (manifests,
+locks, feature definitions, checker/config changes), on the default branch, and in
+release preflight; retain any existing stricter repository check in parallel. A clean
+upstream graph does not guarantee a clean final consumer graph, so check the consumer's
+own resolved configuration.
+
+In enforcing mode, exit `0` passes (clean or exactly matched by an active reviewed
+waiver), exit `1` fails on a split (an unwaived split, expanded/shifted ID set, or
+expired waiver), and exit `2` fails as inconclusive (resolution/input/lock/schema
+error; never clean and never waived). A pre-existing split may be temporarily
+grandfathered only by an explicitly reviewed waiver bound to repo, root,
+configuration, managed name, exact version/source set, owner, reason, tracking URL,
+expiry in UTC and deletion condition; never waive an extra ID, expired exception or
+resolution error.
+
 ## Unsafe Code Boundary
 
 `unsafe` is confined to FFI bindings and backend leaf code and near-absent from

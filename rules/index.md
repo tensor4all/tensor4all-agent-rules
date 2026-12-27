@@ -75,8 +75,9 @@ applicable workflow and language rules.
 
 ## Rust
 
-- [`rust/index.md`](rust/index.md): entry point; MSRV policy, unsafe boundary,
-  unit-test organization, debug/enum hygiene.
+- [`rust/index.md`](rust/index.md): entry point; MSRV policy, dependency identity
+  and single-version check, unsafe boundary, unit-test organization, debug/enum
+  hygiene.
 - [`rust/performance.md`](rust/performance.md): allocation, slicing,
   uninitialized/scratch acquisition, compiler and cache work, build profiles.
 - [`rust/kernels.md`](rust/kernels.md): linalg, run-time SIMD dispatch, GPU
