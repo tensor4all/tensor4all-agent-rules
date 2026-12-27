@@ -36,6 +36,11 @@ Registry publication is irreversible. For every publishing repository:
   Write the script outside the release worktree when untracked files abort the
   release. Whether the agent executes or hands over is the maintainer's call;
   either way no check may be bypassed.
+- Rust repositories run the shared single-version identity check in release
+  preflight; see
+  [`../rust/index.md`](../rust/index.md#dependency-identity-and-single-version-check).
+  It is independent of registry freshness and does not replace existing stricter
+  checks.
 - Release-time revalidation is change-aware: classify the diff between the
   previous release and the tag (helper/workflow-only, publication-metadata
   only, semantic manifest, or source/ambiguous) and run only the lane the
