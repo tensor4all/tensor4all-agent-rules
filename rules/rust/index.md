@@ -41,8 +41,8 @@ supported workspace configuration must resolve to one Cargo package ID, includin
 source identity: two versions, or the same version from two sources (crates.io
 registry, git, path), are a split. Compatible SemVer ranges (`^X.Y.Z` / `X.Y`) can be
 intentional and are not by themselves a defect; do not impose blanket exact pins
-(`=X.Y.Z`). Keep registry freshness (whether a pin lags crates.io) separate from
-identity (whether more than one package ID resolves).
+(`=X.Y.Z`). Keep registry freshness (whether a locked or pinned version lags
+crates.io) separate from identity (whether more than one package ID resolves).
 
 The shared check lives in `tensor4all/tensor4all-meta`: reusable workflow
 `.github/workflows/single-version-check.yml`, local/in-job runner
