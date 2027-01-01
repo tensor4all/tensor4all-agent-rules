@@ -80,6 +80,20 @@ algorithmic layers. Reviewers judge *where* it lives, not the raw count.
   comments, string literals, tests, generated code), not with
   `grep -c unsafe`.
 
+## Sharing Types With Non-`Sync` Fields
+
+When a type needs to be `Sync` and a non-`Sync` field is used only through
+exclusive access, consider [`std::sync::SyncView<T>`](https://doc.rust-lang.org/std/sync/struct.SyncView.html)
+before adding a `Mutex` or writing an `unsafe impl Sync` solely to share the
+enclosing type. For example, workers can read a plan's coefficients through
+`&Plan` while only `&mut Plan` can access its non-`Sync` builder state.
+
+- For non-`Sync` `T`, a shared borrow of `SyncView<T>` cannot access `T`.
+  Keep appropriate synchronization when workers need concurrent access to
+  that state. Wrapping a non-`Send` value does not make it `Send`.
+- `SyncView` requires Rust 1.101. Respect the crate's MSRV. On older Rust,
+  consider sharing a view of just the fields that workers need.
+
 ## Unit Test Organization
 
 - Production source files hold production code. No inline `#[cfg(test)]` or
